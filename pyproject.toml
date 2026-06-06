@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mem-agent"
+version = "0.1.0"
+description = "Memory MCP Server — 标准化 Agent 记忆服务，支持多种记忆巩固策略"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "MichaelWolf-Baige", email = "baige126@qq.com"}
+]
+keywords = ["agent", "memory", "mcp", "llm", "consolidation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "chromadb>=0.5.0",
+    "sqlalchemy>=2.0",
+    "numpy>=1.24",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+llm = [
+    "openai>=1.0",
+    "anthropic>=0.30",
+]
+
+[project.scripts]
+mem-agent = "mem_agent.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
